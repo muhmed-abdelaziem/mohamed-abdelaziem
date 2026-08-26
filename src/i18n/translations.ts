@@ -88,7 +88,7 @@ export const translations = {
             "Prime Ng",
           ],
           imageUrl: "/img/lookak-app.png",
-          link: "https://lookak-frontend-4dnj.vercel.app/",
+          link: "https://lookak-frontend-2gv9.vercel.app/",
           github: "https://github.com/muhmed-abdelaziem/lookak-frontend",
         },
         {
@@ -377,7 +377,7 @@ A smart web platform built for beauty salon and wellness booking services, allow
             "Prime Ng",
           ],
           imageUrl: "/img/lookak-app.png",
-          link: "https://lookak-frontend-4dnj.vercel.app/",
+          link: "https://lookak-frontend-2gv9.vercel.app/",
           github: "https://github.com/muhmed-abdelaziem/lookak-frontend",
         },
         {
