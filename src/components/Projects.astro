@@ -1,6 +1,7 @@
 ---
 import SectionLayout from "@/layouts/SectionLayout.astro";
 import ButtonIcon from "./ButtonIcon.astro";
+import { Icon } from "astro-icon/components";
 import type { Lang } from "@/i18n/translations";
 import { t } from "@/i18n/translations";
 
@@ -8,76 +9,113 @@ interface Props {
 	lang?: Lang;
 }
 
+interface Project {
+	title: string;
+	description: string;
+	technologies: readonly string[];
+	category: "app" | "store" | "clinic";
+	imageUrl: string;
+	link: string;
+	/** Only for projects with a public repository. */
+	github?: string;
+}
+
 const { lang = 'ar' } = Astro.props;
 const tr = t(lang);
-const projects = tr.projects.items;
+const projects: readonly Project[] = tr.projects.items;
+const featured = tr.projects.featured;
+const filters = Object.entries(tr.projects.filters);
 ---
 
 <SectionLayout id="work" isDark={true}>
 	<div class="flex flex-row items-center gap-3 text-3xl z-1">
 		<span class="bg-dark text-accent p-2 rounded-lg">{tr.projects.badge}</span>
-		<h2 class="text-4xl">{tr.projects.title}</h2>
+		<h2 class="text-3xl sm:text-4xl">{tr.projects.title}</h2>
 	</div>
 
 	<div class="mt-10 space-y-8">
-		<p class="text-slate-300 leading-relaxed" set:html={tr.projects.intro} />
-		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+		<p class="text-slate-300 leading-relaxed max-w-3xl" set:html={tr.projects.intro} />
+
+		<article class="group grid lg:grid-cols-2 bg-[#171e2d] border border-[var(--color-primary)]/40 rounded-2xl overflow-hidden">
+			<a class="overflow-hidden bg-slate-800 aspect-video lg:aspect-auto" href={featured.link} target="_blank" rel="noopener">
+				<img
+					alt={featured.title}
+					class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+					src={featured.imageUrl}
+					width="1200"
+					height="675"
+					loading="lazy"
+				/>
+			</a>
+			<div class="p-6 sm:p-8 flex flex-col gap-4">
+				<p class="text-accent text-sm font-bold">{featured.label}</p>
+				<div>
+					<h3 class="text-3xl font-bold text-white">{featured.title}</h3>
+					<p class="text-slate-200 mt-1">{featured.tagline}</p>
+				</div>
+				<p class="text-slate-400 text-sm leading-relaxed">{featured.description}</p>
+				<ul class="space-y-2 text-sm text-slate-300">
+					{featured.points.map((point) => (
+						<li class="flex gap-2.5">
+							<span class="mt-2 w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+							{point}
+						</li>
+					))}
+				</ul>
+				<p dir="ltr" class:list={["text-xs text-slate-400", lang === "ar" && "text-right"]}>{featured.technologies.join(" · ")}</p>
+				<div class="flex mt-auto pt-2">
+					<ButtonIcon url={featured.link} name={tr.projects.viewSite} iconName="new-window" isBlank borderColor="var(--color-primary)" />
+				</div>
+			</div>
+		</article>
+
+		<div class="flex flex-wrap gap-2" role="group" aria-label={tr.projects.filterLabel} id="project-filters">
+			{filters.map(([key, label]) => (
+				<button type="button" class="filter-btn" data-filter={key} aria-pressed={key === "all" ? "true" : "false"}>
+					{label}
+					<span class="opacity-60">{key === "all" ? projects.length : projects.filter((p) => p.category === key).length}</span>
+				</button>
+			))}
+		</div>
+
+		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
 			{
-				projects.map(
-					({
-						title,
-						description,
-						technologies,
-						imageUrl,
-						link,
-						github,
-					}) => {
-						return (
-							<div class="group bg-[#171e2d] border border-slate-800 rounded-2xl overflow-hidden transition-all duration-300 hover:border-slate-600 flex flex-col">
-								<a  class="aspect-video w-full overflow-hidden bg-slate-800" href={link} target="_blank" rel="noopener nofollow">
-									<img
-										alt={title}
-										class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-										src={imageUrl}
-									/>
-								</a>
-								<div class="p-6 flex-grow flex flex-col">
-									<div class="flex flex-wrap gap-2 mb-4">
-										{technologies.map((tech) => (
-											<span class="px-3 py-1 text-[10px] font-bold tracking-wider rounded-full bg-[#171e2d]/10 text-accent border border-[var(--color-primary)]/50">
-												{tech}
-											</span>
-										))}
-									</div>
-									<h3 class="text-lg font-bold mb-3 dark:text-white group-hover:text-primary transition-colors">
-										{title}
-									</h3>
-									<p class="text-slate-400 text-sm leading-relaxed mb-6">
-										{description}
-									</p>
-									<div class="flex gap-2 justify-start mt-auto">
-										<ButtonIcon
-											url={link}
-											name={tr.projects.viewSite}
-											iconName="new-window"
-											isBlank
-											animated
-										/>
-										<ButtonIcon
-											url={github}
-											name={tr.projects.viewRepo}
-											iconName="github"
-											isBlank
-											animated
-										/>
-									</div>
-								</div>
+				projects.map(({ title, description, technologies, category, imageUrl, link, github }) => (
+					<article data-category={category} class="project-card group bg-[#171e2d] border border-slate-800 rounded-2xl overflow-hidden transition-colors duration-300 hover:border-slate-600 flex flex-col">
+						<a class="aspect-video w-full overflow-hidden bg-slate-800" href={link} target="_blank" rel="noopener">
+							<img
+								alt={title}
+								class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+								src={imageUrl}
+								width="1200"
+								height="675"
+								loading="lazy"
+							/>
+						</a>
+						<div class="p-6 flex-grow flex flex-col">
+							<h3 class="text-lg font-bold mb-2 text-white">{title}</h3>
+							<p class="text-slate-400 text-sm leading-relaxed mb-4">{description}</p>
+							<div class="flex flex-wrap gap-1.5 mb-6">
+								{technologies.map((tech) => (
+									<span class="px-2.5 py-0.5 text-[11px] rounded-full text-slate-300 bg-white/5">{tech}</span>
+								))}
 							</div>
-						);
-					},
-				)
+							<div class="flex gap-5 mt-auto text-sm font-semibold">
+								<a class="inline-flex items-center gap-2 text-accent hover:underline underline-offset-4" href={link} target="_blank" rel="noopener" aria-label={`${tr.projects.viewSite}: ${title}`}>
+									<Icon name="new-window" class="w-4 h-4" />{tr.projects.viewSite}
+								</a>
+								{github && (
+									<a class="inline-flex items-center gap-2 text-slate-300 hover:text-white" href={github} target="_blank" rel="noopener" aria-label={`${tr.projects.viewRepo}: ${title}`}>
+										<Icon name="github" class="w-4 h-4" />{tr.projects.viewRepo}
+									</a>
+								)}
+							</div>
+						</div>
+					</article>
+				))
 			}
 		</div>
+
 		<div class="flex items-center justify-center mt-6">
 			<ButtonIcon
 				isBlank
@@ -88,3 +126,43 @@ const projects = tr.projects.items;
 		</div>
 	</div>
 </SectionLayout>
+
+<style>
+	.filter-btn {
+		display: inline-flex;
+		gap: 8px;
+		padding: 8px 16px;
+		border-radius: 999px;
+		border: 1px solid #334155;
+		font-size: 14px;
+		cursor: pointer;
+		transition: border-color 0.2s, background-color 0.2s;
+	}
+	.filter-btn:hover {
+		border-color: var(--color-primary);
+	}
+	.filter-btn[aria-pressed="true"] {
+		background-color: var(--color-primary);
+		border-color: var(--color-primary);
+		color: #191925;
+		font-weight: 700;
+	}
+	.project-card[hidden] {
+		display: none;
+	}
+</style>
+
+<script>
+	const buttons = document.querySelectorAll<HTMLButtonElement>("#project-filters button");
+	const cards = document.querySelectorAll<HTMLElement>(".project-card");
+
+	buttons.forEach((button) =>
+		button.addEventListener("click", () => {
+			const filter = button.dataset.filter;
+			buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+			cards.forEach((card) => {
+				card.hidden = filter !== "all" && card.dataset.category !== filter;
+			});
+		}),
+	);
+</script>

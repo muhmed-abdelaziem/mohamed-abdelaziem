@@ -47,16 +47,16 @@ const technologies = [
 	{ name: "React", icon: "/img/logos/react_icon.svg" },
 	{ name: "Angular", icon: "/img/logos/angular-logo.webp" },
 	{ name: "Node Js", icon: "/img/logos/node-logo.png" },
-	{ name: "Express Js", icon: "/img/logos/express-logo.png" },
+	{ name: "Express Js", icon: "/img/logos/express-logo.png", dark: true },
 	{ name: "MongoDB", icon: "/img/logos/mongo-logo.png" },
-	{ name: "Next Js", icon: "/img/logos/next-logo.webp" },
+	{ name: "Next Js", icon: "/img/logos/next-logo.webp", dark: true },
 	{ name: "Tailwind CSS", icon: "/img/logos/Tailwind_icon.svg" },
 	{ name: "Sass", icon: "/img/logos/sass-logo.webp" },
 	{ name: "Shopify", icon: "/img/logos/shopify-logo.png" },
 	{ name: "Wordpress", icon: "/img/logos/wordpress-logo.png" },
 	{ name: "React Hook Form", icon: "/img/logos/react-hook-form.webp" },
 	{ name: "Zod Library", icon: "/img/logos/zod-logo.webp" },
-	{ name: "Payment Getway", icon: "/img/logos/payment-getway.png" },
+	{ name: "Payment Gateway", icon: "/img/logos/payment-getway.png" },
 	{ name: "Vs Code", icon: "/img/logos/vs-logo.png" },
 	{ name: "Git", icon: "/img/logos/git_icon.svg" },
 	{ name: "Github", icon: "/img/logos/github_icon.svg" },
@@ -150,7 +150,7 @@ const technologies = [
 			<div class="flex flex-wrap gap-2 sm:gap-3 justify-start">
 				{technologies.map((tech) => (
 					<div class="flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 border border-slate-700 rounded-xl bg-[#141820] hover:bg-[#28323f] transition-all ease cursor-default">
-						<img src={tech.icon} alt={`${tech.name} logo`} class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+						<img src={tech.icon} alt={`${tech.name} logo`} class:list={["w-4 h-4 sm:w-5 sm:h-5 shrink-0", tech.dark && "invert"]} />
 						<span class="text-xs sm:text-sm text-slate-200">{tech.name}</span>
 					</div>
 				))}

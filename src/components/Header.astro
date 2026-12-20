@@ -14,7 +14,8 @@ const links = [
 	{ href: "#about", text: tr.nav.about, target: "_self" },
 	{ href: "#experience", text: tr.nav.experience, target: "_self" },
 	{ href: "#work", text: tr.nav.projects, target: "_self" },
-	{ href: tr.contact.cvUrl, text: tr.nav.cv, target: "_blank" },
+	{ href: "#contact", text: tr.nav.contact, target: "_self" },
+	{ href: tr.contact.cvUrl, text: tr.nav.cv, target: "_blank", wide: true },
 ];
 
 const otherLang = lang === "en" ? "ar" : "en";
@@ -25,11 +26,11 @@ const otherLangUrl = lang === "en" ? "/ar/" : "/";
 	<BoxLayout isBlur hasBorder={false}>
 		<nav class="flex items-center justify-between gap-3 sm:gap-3 md:gap-4 text-sm md:text-base">
 			{
-				links.map(({ href, text, target }) => (
+				links.map(({ href, text, target, wide }) => (
 					<a
 						target={target}
 						href={href}
-						class="whitespace-nowrap hover:text-[#c7ff24] transition-colors"
+						class:list={["whitespace-nowrap hover:text-[#c7ff24] transition-colors", wide && "hidden sm:inline"]}
 					>
 						{text}
 					</a>
@@ -38,7 +39,7 @@ const otherLangUrl = lang === "en" ? "/ar/" : "/";
 			
 			<a
 				href={otherLangUrl}
-				class="ml-1 sm:ml-2 px-2 sm:px-2.5 py-1 rounded-lg border border-slate-600 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-300 hover:border-[#c7ff24] hover:text-[#c7ff24] transition-colors whitespace-nowrap"
+				class="ms-1 sm:ms-2 px-2 sm:px-2.5 py-1 rounded-lg border border-slate-600 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-300 hover:border-[#c7ff24] hover:text-[#c7ff24] transition-colors whitespace-nowrap"
 				aria-label={`Switch to ${otherLang.toUpperCase()}`}
 			>
 				{otherLang === 'ar' ? 'AR' : 'EN'}

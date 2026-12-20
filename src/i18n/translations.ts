@@ -4,7 +4,7 @@ export const translations = {
   ar: {
     // Header nav
     nav: {
-      about: "عن تعريفي",
+      about: "عني",
       experience: "الخبرة",
       projects: "المشاريع",
       contact: "تواصل معي",
@@ -31,7 +31,7 @@ export const translations = {
       bio1: 'أنا <strong class="text-white">مهندس واجهات أمامية ومطور تجارة إلكترونية (Frontend Engineer & E-Commerce Developer)</strong> أركز على بناء تجارب رقمية عالية الأداء. متخصص في استخدام <span class="font-[500] text-[var(--color-primary)]">Angular, React.js, Tailwind CSS, PrimeNG و Node.js</span>، وأقوم بتصميم واجهات قابلة للتوسع وتطوير متاجر وتطبيقات التجارة الإلكترونية مثل Shopify و WordPress.',
       bio2: "أربط بين التطوير التقني المتقدم والرؤية التجارية القوية لتحقيق نتائج حقيقية ورفع معدلات التحويل للمتاجر والتطبيقات.",
       workingAt: "أقود العمل في",
-      studyingAt: "أبني في",
+      studyingAt: "التخصص",
       certTitle: "الكورسات",
       techTitle: "التكنولوجيا والأدوات",
     },
@@ -56,7 +56,7 @@ export const translations = {
           company: "Torvo Solutions",
           role: "Frontend Engineer & Automation Developer",
           duration: "2024 - 2025",
-          isActive: true,
+          isActive: false,
           description: `
 تطوير تطبيقات ويب متجاوبة وعالية الأداء باستخدام Angular مع تحويل تصميمات Figma إلى كود نظيف وقابل للتوسع.<br/>
 تصميم أنظمة أوتوميشن (Automation Workflows) قوية وربط الـ RESTful APIs لتبسيط العمليات التجارية وتعزيز تفاعل المستخدمين.
@@ -74,112 +74,73 @@ export const translations = {
       viewSite: "عرض المشروع",
       viewRepo: "عرض المستودع",
       viewAll: "عرض كل المشاريع",
+      filterLabel: "تصفية المشاريع",
+      filters: { all: "الكل", app: "تطبيقات ويب", store: "متاجر", clinic: "مواقع طبية" },
+      featured: {
+        label: "أحدث مشروع",
+        title: "بصمة",
+        tagline: "نظام موارد بشرية وحضور ورواتب للشركات المصرية",
+        description:
+          "يسجّل الموظف حضوره من موبايله، ويخرج كشف الرواتب آخر الشهر محسوبًا بالتأمينات والضرائب المصرية. منصة كاملة: موقع، ولوحة تحكم، وتطبيق موبايل، وخادم.",
+        points: [
+          "حضور بالموقع الجغرافي أو كود QR يتغيّر كل 30 ثانية",
+          "رواتب وإجازات وفق القوانين المصرية",
+          "خمسة أدوار بصلاحيات مختلفة، وعزل كامل لبيانات كل شركة",
+          "توظيف وتقييم أداء ومهام وتقارير يومية",
+        ],
+        technologies: ["Angular", "NestJS", "PostgreSQL", "React Native (Expo)", "TypeScript"],
+        imageUrl: "/img/projects/basma.webp",
+        link: "https://basma-web-lciq.onrender.com/",
+      },
       items: [
         {
-          title: "Lookak App",
+          title: "مجمع ريادة الظهران الطبي",
           description: `
-منصة ويب ذكية متخصصة في حجوزات صالونات التجميل وخدمات العناية الفاخرة، تتيح للمستخدمين استكشاف المواعيد وحجزها بسهولة، مع نظام تنبيهات فورية وإدارة متقدمة لمزودي الخدمات والعملاء.
+موقع لمجمع طبي في الظهران يضم ثماني عيادات تخصصية، من الجلدية والليزر إلى الأسنان والنساء والأطفال، مع حجز المواعيد أونلاين، والتواصل عبر واتساب، وصفحات للعروض والأطباء والتأمين والتقسيط.
           `,
-          technologies: [
-            "Angular",
-            "Tailwind CSS",
-            "RxJS",
-            "TypeScript",
-            "Prime Ng",
-          ],
-          imageUrl: "/img/lookak-app.png",
-          link: "https://lookak-frontend-ykk6.vercel.app/",
-          github: "https://github.com/muhmed-abdelaziem/lookak-frontend",
+          technologies: ["Wordpress", "Elementor", "Woocommerce", "Blocksy", "Fluent Forms", "Javascript", "Css", "PHP"],
+          category: "clinic",
+          imageUrl: "/img/projects/riyada.webp",
+          link: "https://riyadaclinics.com/",
         },
         {
-          title: "Customer Relationship Management (CRM)",
+          title: "Dr.Huda Al Musalem",
           description: `
-نظام إدارة علاقات عملاء (CRM) متطور مخصص لشركات التجارة والأعمال، يتيح إدارة الصفقات، تتبع العملاء المحتملين (Leads)، وتنظيم المهام اليومية بكفاءة عالية وسرعة فائقة.
+منصة رعاية صحية وإكلينيكية متخصصة للاستشارات الطبية ورعاية المرضى، مع واجهة مستخدم نظيفة وتجربة حجز واستعلام سلسة.
           `,
           technologies: [
-            "Angular",
-            "Tailwind CSS",
-            "RxJS",
-            "TypeScript",
-            "Prime Ng",
+            "Wordpress",
+            "Woocommerce",
+            "Elementor",
+            "Wp Rocket",
+            "Javascript",
+            "Css",
+            "PHP",
+            "Payment Method",
           ],
-          imageUrl: "/img/crm-photo.png",
-          link: "https://crm-frontend-liard-eight.vercel.app/",
-          github: "https://github.com/muhmed-abdelaziem/crm-frontend",
+          category: "clinic",
+          imageUrl: "/img/projects/huda.webp",
+          link: "https://drhudaalmusalem.com/",
         },
         {
-          title: "E-Commerce App",
+          title: "Alhilal Labs",
           description: `
-منصة تجارة إلكترونية أمامية عالية الأداء مبنية بـ Angular، تتميز بإدارة شاملة لعرض المنتجات، سلة تسوق تفاعلية، وربط سلس مع الـ APIs.
+منصة تشخيصية طبية مخصصة للرعاية الصحية وحزم المختبرات، تتميز ببيانات فحوصات منظمة وواجهة مستخدم تفاعلية لخدمات الفحص الطبي.
           `,
           technologies: [
-            "Angular",
-            "Tailwind CSS",
-            "RxJS",
-            "TypeScript",
-            "Prime Ng",
+            "Wordpress",
+            "Woocommerce",
+            "Elementor",
+            "Wp Rocket",
+            "Javascript",
+            "Css",
+            "PHP",
+            "Telr Payment",
+            "Payment Method",
           ],
-          imageUrl: "/img/e-commerce-app.png",
-          link: "https://e-commerce-61cz.vercel.app/#/home",
-          github: "https://github.com/muhmed-abdelaziem/E-Commerce",
-        },
-        {
-          title: "Enquiry Management System",
-          description: `
-لوحة تحكم إدارية متكاملة لإدارة الاستفسارات والطلبات، مزودة بنظام مصادقة آمن وتنبيهات فورية لسهولة متابعة العمليات وإجراء عمليات الـ CRUD.
-          `,
-          technologies: [
-            "Angular",
-            "Tailwind CSS",
-            "RxJS",
-            "TypeScript",
-            "Toast Service",
-          ],
-          imageUrl: "/img/Enquiry Management System -photo.png",
-          link: "https://enquiry-system-pnee9swgv-zuma-1s-projects.vercel.app/home",
-          github: "https://github.com/muhmed-abdelaziem/Enquiry_system",
-        },
-        {
-          title: "Fees Tracker",
-          description: `
-نظام إداري مخصص لتتبع الرسوم الدراسية وإدارة اشتراكات الطلاب والـ Batches، يوفر تحكم كاملاً في العمليات المالية وسجلات الدفع بمرونة تامة.
-          `,
-          technologies: [
-            "Angular",
-            "Tailwind CSS",
-            "RxJS",
-            "TypeScript",
-            "Toast Service",
-          ],
-          imageUrl: "/img/fee-tracker.png",
-          link: "https://fees-tracker-app.vercel.app/login",
-          github: "https://github.com/muhmed-abdelaziem/Fees-Tracker-App",
-        },
-        {
-          title: "Note App",
-          description: `
-تطبيق ويب حديث لإدارة الملاحظات بمرونة تامة، مبني باستخدام Angular و TypeScript لتجربة مستخدم سلسة ونظيفة.
-`,
-          technologies: [
-            "Angular",
-            "Tailwind CSS",
-            "RxJS",
-            "TypeScript",
-            "Toast Service",
-          ],
-          imageUrl: "/img/note-app.png",
-          link: "https://note-app-sage-nu.vercel.app/",
-          github: "https://github.com/muhmed-abdelaziem/NoteApp",
-        },
-        {
-          title: "Portfolio",
-          description: `
-بورتفوليو شخصي سريع وعصري مبني بـ Astro و Tailwind CSS و TypeScript، مصمم لعرض تطبيقات الويب عالية الأداء وحلول التجارة الإلكترونية.
-          `,
-          technologies: ["Astro", "Tailwind CSS", "Javascript", "i18n"],
-          imageUrl: "/img/portfolio-photo.png",
-          link: "https://mohamed-abdelaziem.vercel.app/",
-          github: "https://github.com/muhmed-abdelaziem/mohamed-abdelaziem",
+          category: "clinic",
+          imageUrl: "/img/projects/hilal.webp",
+          link: "https://alhilalmedlabs.com/",
         },
         {
           title: "Masa Store",
@@ -198,9 +159,9 @@ export const translations = {
             "Essential Upsell",
             "Payment Method",
           ],
-          imageUrl: "/img/masa-store.png",
+          category: "store",
+          imageUrl: "/img/projects/masa.webp",
           link: "https://masababy.store/",
-          github: "https://masababy.store/",
         },
         {
           title: "Wethaq Store",
@@ -218,48 +179,122 @@ export const translations = {
             "Essential Upsell",
             "Payment Method",
           ],
-          imageUrl: "/img/wethaq-store.png",
+          category: "store",
+          imageUrl: "/img/projects/wethaq.webp",
           link: "https://wethaqstore.com/",
-          github: "https://wethaqstore.com/",
         },
         {
-          title: "Alhilal Labs",
+          title: "Lookak App",
           description: `
-منصة تشخيصية طبية مخصصة للرعاية الصحية وحزم المختبرات، تتميز ببيانات فحوصات منظمة وواجهة مستخدم تفاعلية لخدمات الفحص الطبي.
+منصة ويب ذكية متخصصة في حجوزات صالونات التجميل وخدمات العناية الفاخرة، تتيح للمستخدمين استكشاف المواعيد وحجزها بسهولة، مع نظام تنبيهات فورية وإدارة متقدمة لمزودي الخدمات والعملاء.
           `,
           technologies: [
-            "Wordpress",
-            "Woocommerce",
-            "Elementor",
-            "Wp Rocket",
-            "Javascript",
-            "Css",
-            "PHP",
-            "Telr Payment",
-            "Payment Method",
+            "Angular",
+            "Tailwind CSS",
+            "RxJS",
+            "TypeScript",
+            "Prime Ng",
           ],
-          imageUrl: "/img/alhilal-labs.png",
-          link: "https://alhilalmedlabs.com/",
-          github: "https://alhilalmedlabs.com/",
+          category: "app",
+          imageUrl: "/img/projects/lookak.webp",
+          link: "https://lookak-frontend-ykk6.vercel.app/",
+          github: "https://github.com/muhmed-abdelaziem/lookak-frontend",
         },
         {
-          title: "Dr.Huda Al Musalem",
+          title: "Customer Relationship Management (CRM)",
           description: `
-منصة رعاية صحية وإكلينيكية متخصصة للاستشارات الطبية ورعاية المرضى، مع واجهة مستخدم نظيفة وتجربة حجز واستعلام سلسة.
+نظام إدارة علاقات عملاء (CRM) متطور مخصص لشركات التجارة والأعمال، يتيح إدارة الصفقات، تتبع العملاء المحتملين (Leads)، وتنظيم المهام اليومية بكفاءة عالية وسرعة فائقة.
           `,
           technologies: [
-            "Wordpress",
-            "Woocommerce",
-            "Elementor",
-            "Wp Rocket",
-            "Javascript",
-            "Css",
-            "PHP",
-            "Payment Method",
+            "Angular",
+            "Tailwind CSS",
+            "RxJS",
+            "TypeScript",
+            "Prime Ng",
           ],
-          imageUrl: "/img/huda.png",
-          link: "https://drhudaalmusalem.com/",
-          github: "https://drhudaalmusalem.com/",
+          category: "app",
+          imageUrl: "/img/projects/crm.webp",
+          link: "https://crm-frontend-liard-eight.vercel.app/",
+          github: "https://github.com/muhmed-abdelaziem/crm-frontend",
+        },
+        {
+          title: "E-Commerce App",
+          description: `
+منصة تجارة إلكترونية أمامية عالية الأداء مبنية بـ Angular، تتميز بإدارة شاملة لعرض المنتجات، سلة تسوق تفاعلية، وربط سلس مع الـ APIs.
+          `,
+          technologies: [
+            "Angular",
+            "Tailwind CSS",
+            "RxJS",
+            "TypeScript",
+            "Prime Ng",
+          ],
+          category: "app",
+          imageUrl: "/img/projects/e-commerce.webp",
+          link: "https://e-commerce-61cz.vercel.app/#/home",
+          github: "https://github.com/muhmed-abdelaziem/E-Commerce",
+        },
+        {
+          title: "Enquiry Management System",
+          description: `
+لوحة تحكم إدارية متكاملة لإدارة الاستفسارات والطلبات، مزودة بنظام مصادقة آمن وتنبيهات فورية لسهولة متابعة العمليات وإجراء عمليات الـ CRUD.
+          `,
+          technologies: [
+            "Angular",
+            "Tailwind CSS",
+            "RxJS",
+            "TypeScript",
+            "Toast Service",
+          ],
+          category: "app",
+          imageUrl: "/img/projects/enquiry.webp",
+          link: "https://enquiry-system.vercel.app/",
+          github: "https://github.com/muhmed-abdelaziem/Enquiry_system",
+        },
+        {
+          title: "Fees Tracker",
+          description: `
+نظام إداري مخصص لتتبع الرسوم الدراسية وإدارة اشتراكات الطلاب والـ Batches، يوفر تحكم كاملاً في العمليات المالية وسجلات الدفع بمرونة تامة.
+          `,
+          technologies: [
+            "Angular",
+            "Tailwind CSS",
+            "RxJS",
+            "TypeScript",
+            "Toast Service",
+          ],
+          category: "app",
+          imageUrl: "/img/projects/fees.webp",
+          link: "https://fees-tracker-app.vercel.app/login",
+          github: "https://github.com/muhmed-abdelaziem/Fees-Tracker-App",
+        },
+        {
+          title: "Note App",
+          description: `
+تطبيق ويب حديث لإدارة الملاحظات بمرونة تامة، مبني باستخدام Angular و TypeScript لتجربة مستخدم سلسة ونظيفة.
+`,
+          technologies: [
+            "Angular",
+            "Tailwind CSS",
+            "RxJS",
+            "TypeScript",
+            "Toast Service",
+          ],
+          category: "app",
+          imageUrl: "/img/projects/notes.webp",
+          link: "https://note-app-sage-nu.vercel.app/",
+          github: "https://github.com/muhmed-abdelaziem/NoteApp",
+        },
+        {
+          title: "Portfolio",
+          description: `
+بورتفوليو شخصي سريع وعصري مبني بـ Astro و Tailwind CSS و TypeScript، مصمم لعرض تطبيقات الويب عالية الأداء وحلول التجارة الإلكترونية.
+          `,
+          technologies: ["Astro", "Tailwind CSS", "Javascript", "i18n"],
+          category: "app",
+          imageUrl: "/img/projects/portfolio.webp",
+          link: "https://mohamed-abdelaziem.vercel.app/",
+          github: "https://github.com/muhmed-abdelaziem/mohamed-abdelaziem",
         },
       ],
     },
@@ -302,7 +337,7 @@ export const translations = {
       experience: "Experience",
       projects: "Projects",
       contact: "Contact",
-      cv: "Cv",
+      cv: "CV",
     },
 
     hero: {
@@ -323,7 +358,7 @@ export const translations = {
       bio1: 'I am a <strong class="text-white">Frontend Engineer & E-Commerce Developer</strong> focused on building high-performance digital experiences. Specializing in <span class="font-[500] text-[var(--color-primary)]">Angular, React.js, Tailwind CSS, PrimeNG and Node.js</span>, I design scalable interfaces and optimize E-commerce environments like Shopify and WordPress.',
       bio2: "I bridge advanced technical development with solid business vision to deliver tangible results and drive high conversion rates.",
       workingAt: "Leading at",
-      studyingAt: "Building at",
+      studyingAt: "Focus",
       certTitle: "Courses",
       techTitle: "Technologies & tools",
     },
@@ -346,7 +381,7 @@ export const translations = {
           company: "Torvo Solutions",
           role: "Frontend Engineer & Automation Developer",
           duration: "2024 — 2025",
-          isActive: true,
+          isActive: false,
           description: `
 • Developed high-performance, responsive web applications using Angular, translating Figma designs into clean, scalable code.<br/>
 • Built robust automation workflows and integrated RESTful APIs to streamline business processes, optimize operations, and enhance user engagement.
@@ -363,111 +398,73 @@ export const translations = {
       viewSite: "View Project",
       viewRepo: "View Repository",
       viewAll: "View all projects",
+      filterLabel: "Filter projects",
+      filters: { all: "All", app: "Web apps", store: "Stores", clinic: "Medical sites" },
+      featured: {
+        label: "Latest project",
+        title: "Basma",
+        tagline: "HR, attendance and payroll for Egyptian companies",
+        description:
+          "Employees clock in from their phone, and the month-end payroll comes out with Egyptian social insurance and income tax already calculated. A full platform: marketing site, dashboard, mobile app and API.",
+        points: [
+          "Attendance by GPS, or a QR code that changes every 30 seconds",
+          "Payroll and leave that follow Egyptian law",
+          "Five roles with separate permissions, and full data isolation per company",
+          "Hiring, performance reviews, tasks and daily reports",
+        ],
+        technologies: ["Angular", "NestJS", "PostgreSQL", "React Native (Expo)", "TypeScript"],
+        imageUrl: "/img/projects/basma.webp",
+        link: "https://basma-web-lciq.onrender.com/",
+      },
       items: [
         {
-          title: "Lookak App",
+          title: "Riyada Dhahran Medical Complex",
           description: `
-A smart web platform built for beauty salon and wellness booking services, allowing users to seamlessly discover and schedule appointments, featuring real-time multi-role notifications and efficient management for service providers and clients.
+A website for a medical complex in Dhahran with eight specialist clinics, from dermatology and laser to dental, women's health and pediatrics. It offers online booking, WhatsApp contact, and pages for offers, doctors, insurance and installment plans.
+          `,
+          technologies: ["Wordpress", "Elementor", "Woocommerce", "Blocksy", "Fluent Forms", "Javascript", "Css", "PHP"],
+          category: "clinic",
+          imageUrl: "/img/projects/riyada.webp",
+          link: "https://riyadaclinics.com/",
+        },
+        {
+          title: "Dr.Huda Al Musalem",
+          description: `
+A professional healthcare and clinical web platform designed for medical consultations and specialized patient care, featuring a clean UI/UX, service overviews, and a seamless booking and inquiry experience.
           `,
           technologies: [
-            "Angular",
-            "Tailwind CSS",
-            "RxJS",
-            "TypeScript",
-            "Prime Ng",
+            "Wordpress",
+            "Woocommerce",
+            "Elementor",
+            "Wp Rocket",
+            "Javascript",
+            "Css",
+            "PHP",
+            "Payment Method",
           ],
-          imageUrl: "/img/lookak-app.png",
-          link: "https://lookak-frontend-ykk6.vercel.app/",
-          github: "https://github.com/muhmed-abdelaziem/lookak-frontend",
+          category: "clinic",
+          imageUrl: "/img/projects/huda.webp",
+          link: "https://drhudaalmusalem.com/",
         },
         {
-          title: "Customer Relationship Management (CRM)",
+          title: "Alhilal Labs",
           description: `
-An advanced Customer Relationship Management (CRM) web application designed for business optimization, featuring dedicated modules for managing deals, customer directories, leads, and operational tasks.
+A medical diagnostic web platform designed for healthcare awareness and lab service packages, featuring structured medical testing data, professional health packages, and an engaging user interface for public health screenings.
           `,
           technologies: [
-            "Angular",
-            "Tailwind CSS",
-            "RxJS",
-            "TypeScript",
-            "Prime Ng",
+            "Wordpress",
+            "Woocommerce",
+            "Elementor",
+            "Wp Rocket",
+            "Javascript",
+            "Css",
+            "PHP",
+            "Telr Payment",
+            "Payment Method",
           ],
-          imageUrl: "/img/crm-photo.png",
-          link: "https://crm-frontend-liard-eight.vercel.app/",
-          github: "https://github.com/muhmed-abdelaziem/crm-frontend",
-        },
-        {
-          title: "E-Commerce App",
-          description: `
-A high-performance e-commerce frontend built with Angular, featuring product catalog management, a dynamic shopping cart, and seamless API integration.
-          `,
-          technologies: [
-            "Angular",
-            "Tailwind CSS",
-            "RxJS",
-            "TypeScript",
-            "Prime Ng",
-          ],
-          imageUrl: "/img/e-commerce-app.png",
-          link: "https://e-commerce-61cz.vercel.app/#/home",
-          github: "https://github.com/muhmed-abdelaziem/E-Commerce",
-        },
-        {
-          title: "Enquiry Management System",
-          description: `
-A robust administrative dashboard built for managing inquiries and service requests, featuring secure user authentication, notifications, and efficient CRUD operations.
-          `,
-          technologies: [
-            "Angular",
-            "Tailwind CSS",
-            "RxJS",
-            "TypeScript",
-            "Toast Service",
-          ],
-          imageUrl: "/img/Enquiry Management System -photo.png",
-          link: "https://enquiry-system-pnee9swgv-zuma-1s-projects.vercel.app/home",
-          github: "https://github.com/muhmed-abdelaziem/Enquiry_system",
-        },
-        {
-          title: "Fees Tracker",
-          description: `
-A dedicated administrative system for tracking student fees, managing enrollments and batches, and handling financial records with full CRUD functionality.          `,
-          technologies: [
-            "Angular",
-            "Tailwind CSS",
-            "RxJS",
-            "TypeScript",
-            "Toast Service",
-          ],
-          imageUrl: "/img/fee-tracker.png",
-          link: "https://fees-tracker-app.vercel.app/login",
-          github: "https://github.com/muhmed-abdelaziem/Fees-Tracker-App",
-        },
-        {
-          title: "Note App",
-          description: `
-Note App is a modern web application built using Angular and TypeScript, designed to manage notes with a clean and smooth user experience.
-`,
-          technologies: [
-            "Angular",
-            "Tailwind CSS",
-            "RxJS",
-            "TypeScript",
-            "Toast Service",
-          ],
-          imageUrl: "/img/note-app.png",
-          link: "https://note-app-sage-nu.vercel.app/",
-          github: "https://github.com/muhmed-abdelaziem/NoteApp",
-        },
-        {
-          title: "Portfolio",
-          description: `
-A lightning-fast, modern developer portfolio built with Astro, Tailwind CSS, and TypeScript. Designed to showcase high-performance web applications, e-commerce solutions, and clean software architectures with a sleek, minimalist aesthetic.
-          `,
-          technologies: ["Astro", "Tailwind CSS", "Javascript", "i18n"],
-          imageUrl: "/img/portfolio-photo.png",
-          link: "https://mohamed-abdelaziem.vercel.app/",
-          github: "https://github.com/muhmed-abdelaziem/mohamed-abdelaziem",
+          category: "clinic",
+          imageUrl: "/img/projects/hilal.webp",
+          link: "https://alhilalmedlabs.com/",
         },
         {
           title: "Masa Store",
@@ -486,9 +483,9 @@ A specialized lifestyle and e-commerce platform featuring curated baby bedding c
             "Essential Upsell",
             "Payment Method",
           ],
-          imageUrl: "/img/masa-store.png",
+          category: "store",
+          imageUrl: "/img/projects/masa.webp",
           link: "https://masababy.store/",
-          github: "https://masababy.store/",
         },
         {
           title: "Wethaq Store",
@@ -505,48 +502,121 @@ A tailored e-commerce platform built for modest apparel and seasonal fashion col
             "Essential Upsell",
             "Payment Method",
           ],
-          imageUrl: "/img/wethaq-store.png",
+          category: "store",
+          imageUrl: "/img/projects/wethaq.webp",
           link: "https://wethaqstore.com/",
-          github: "https://wethaqstore.com/",
         },
         {
-          title: "Alhilal Labs",
+          title: "Lookak App",
           description: `
-A medical diagnostic web platform designed for healthcare awareness and lab service packages, featuring structured medical testing data, professional health packages, and an engaging user interface for public health screenings.
+A smart web platform built for beauty salon and wellness booking services, allowing users to seamlessly discover and schedule appointments, featuring real-time multi-role notifications and efficient management for service providers and clients.
           `,
           technologies: [
-            "Wordpress",
-            "Woocommerce",
-            "Elementor",
-            "Wp Rocket",
-            "Javascript",
-            "Css",
-            "PHP",
-            "Telr Payment",
-            "Payment Method",
+            "Angular",
+            "Tailwind CSS",
+            "RxJS",
+            "TypeScript",
+            "Prime Ng",
           ],
-          imageUrl: "/img/alhilal-labs.png",
-          link: "https://alhilalmedlabs.com/",
-          github: "https://alhilalmedlabs.com/",
+          category: "app",
+          imageUrl: "/img/projects/lookak.webp",
+          link: "https://lookak-frontend-ykk6.vercel.app/",
+          github: "https://github.com/muhmed-abdelaziem/lookak-frontend",
         },
         {
-          title: "Dr.Huda Al Musalem",
+          title: "Customer Relationship Management (CRM)",
           description: `
-A professional healthcare and clinical web platform designed for medical consultations and specialized patient care, featuring a clean UI/UX, service overviews, and a seamless booking and inquiry experience.
+An advanced Customer Relationship Management (CRM) web application designed for business optimization, featuring dedicated modules for managing deals, customer directories, leads, and operational tasks.
           `,
           technologies: [
-            "Wordpress",
-            "Woocommerce",
-            "Elementor",
-            "Wp Rocket",
-            "Javascript",
-            "Css",
-            "PHP",
-            "Payment Method",
+            "Angular",
+            "Tailwind CSS",
+            "RxJS",
+            "TypeScript",
+            "Prime Ng",
           ],
-          imageUrl: "/img/huda.png",
-          link: "https://drhudaalmusalem.com/",
-          github: "https://drhudaalmusalem.com/",
+          category: "app",
+          imageUrl: "/img/projects/crm.webp",
+          link: "https://crm-frontend-liard-eight.vercel.app/",
+          github: "https://github.com/muhmed-abdelaziem/crm-frontend",
+        },
+        {
+          title: "E-Commerce App",
+          description: `
+A high-performance e-commerce frontend built with Angular, featuring product catalog management, a dynamic shopping cart, and seamless API integration.
+          `,
+          technologies: [
+            "Angular",
+            "Tailwind CSS",
+            "RxJS",
+            "TypeScript",
+            "Prime Ng",
+          ],
+          category: "app",
+          imageUrl: "/img/projects/e-commerce.webp",
+          link: "https://e-commerce-61cz.vercel.app/#/home",
+          github: "https://github.com/muhmed-abdelaziem/E-Commerce",
+        },
+        {
+          title: "Enquiry Management System",
+          description: `
+A robust administrative dashboard built for managing inquiries and service requests, featuring secure user authentication, notifications, and efficient CRUD operations.
+          `,
+          technologies: [
+            "Angular",
+            "Tailwind CSS",
+            "RxJS",
+            "TypeScript",
+            "Toast Service",
+          ],
+          category: "app",
+          imageUrl: "/img/projects/enquiry.webp",
+          link: "https://enquiry-system.vercel.app/",
+          github: "https://github.com/muhmed-abdelaziem/Enquiry_system",
+        },
+        {
+          title: "Fees Tracker",
+          description: `
+A dedicated administrative system for tracking student fees, managing enrollments and batches, and handling financial records with full CRUD functionality.          `,
+          technologies: [
+            "Angular",
+            "Tailwind CSS",
+            "RxJS",
+            "TypeScript",
+            "Toast Service",
+          ],
+          category: "app",
+          imageUrl: "/img/projects/fees.webp",
+          link: "https://fees-tracker-app.vercel.app/login",
+          github: "https://github.com/muhmed-abdelaziem/Fees-Tracker-App",
+        },
+        {
+          title: "Note App",
+          description: `
+Note App is a modern web application built using Angular and TypeScript, designed to manage notes with a clean and smooth user experience.
+`,
+          technologies: [
+            "Angular",
+            "Tailwind CSS",
+            "RxJS",
+            "TypeScript",
+            "Toast Service",
+          ],
+          category: "app",
+          imageUrl: "/img/projects/notes.webp",
+          link: "https://note-app-sage-nu.vercel.app/",
+          github: "https://github.com/muhmed-abdelaziem/NoteApp",
+        },
+        {
+          title: "Portfolio",
+          description: `
+A lightning-fast, modern developer portfolio built with Astro, Tailwind CSS, and TypeScript. Designed to showcase high-performance web applications, e-commerce solutions, and clean software architectures with a sleek, minimalist aesthetic.
+          `,
+          technologies: ["Astro", "Tailwind CSS", "Javascript", "i18n"],
+          category: "app",
+          imageUrl: "/img/projects/portfolio.webp",
+          link: "https://mohamed-abdelaziem.vercel.app/",
+          github: "https://github.com/muhmed-abdelaziem/mohamed-abdelaziem",
         },
       ],
     },

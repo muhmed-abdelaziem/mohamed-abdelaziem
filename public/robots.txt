@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fernandomorenilla.com/sitemap-index.xml
+Sitemap: https://mohamed-abdelaziem.vercel.app/sitemap-index.xml

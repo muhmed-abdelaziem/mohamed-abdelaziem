@@ -21,13 +21,6 @@ const tr = t(lang);
       {tr.contact.subheadline}
     </p>
 
-    <a
-      href="mailto:fmorenilla23@gmail.com"
-      class="group text-slate-400 hover:text-accent transition-colors duration-200 text-base underline underline-offset-4 decoration-slate-700 group-hover:decoration-accent"
-    >
-      fmorenilla23@gmail.com
-    </a>
-
     <div class="flex flex-wrap gap-3 justify-center mt-2">
       <ButtonIcon
         isBlank
@@ -36,6 +29,8 @@ const tr = t(lang);
         borderColor="var(--color-primary)"
         name={tr.contact.cv}
       />
+      <ButtonIcon isBlank iconName="linkedin" url="https://www.linkedin.com/in/muhmaedabdelaziem/" name={tr.contact.linkedin} />
+      <ButtonIcon isBlank iconName="github" url="https://github.com/muhmed-abdelaziem" name={tr.contact.github} />
     </div>
   </div>
 </section>

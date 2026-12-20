@@ -13,12 +13,11 @@ const { lang = 'ar' } = Astro.props;
 const tr = t(lang);
 ---
 
-<section class="flex flex-row full-width h-screen bg-gradient-to-t to-[#282828] from-[#191925] text-light" id="home">
-	<div class="relative flex flex-col items-center justify-center mx-auto h-full p-4 max-w-[1200px] text-center gap-y-4 z-10">
-		<!-- الهيكل (HTML) -->
-<div class="avatar-wrapper">
+<section class="flex flex-row full-width min-h-svh bg-gradient-to-t to-[#282828] from-[#191925] text-light" id="home">
+	<div class="relative flex flex-col items-center justify-center mx-auto px-4 pt-28 pb-20 max-w-[1200px] text-center gap-y-4 z-10">
+		<div class="avatar-wrapper">
   <div class="avatar-circle">
-    <img src="/img/my-photo.png" alt="Mohamed Abdelaziem" class="avatar-img" />
+    <img src="/img/my-photo.webp" alt={tr.hero.name} width="560" height="700" fetchpriority="high" class="avatar-img" />
   </div>
 </div>
 		
@@ -28,15 +27,16 @@ const tr = t(lang);
 		<p class="font-light text-base text-slate-300 lg:text-lg leading-7.5 px-2 max-w-lg">
 			<span class="whitespace-nowrap"><strong>{tr.hero.role}</strong></span> <span class="text-accent font-[400] whitespace-nowrap">{tr.hero.years}</span>{tr.hero.description}
 		</p>
-		<div class="flex gap-x-2.5 mb-2">
+		<div class="flex flex-wrap justify-center gap-2.5 mt-2">
+			<a href="#contact" class="inline-flex items-center px-6 py-2 rounded-3xl bg-accent text-[#191925] font-bold hover:opacity-90 transition-opacity">{tr.hero.cta}</a>
 			<ButtonIcon name="CV" url={tr.contact.cvUrl} iconName="pdf" isBlank animated />
 			<ButtonIcon name="LinkedIn" url="https://www.linkedin.com/in/muhmaedabdelaziem/" iconName="linkedin" isBlank animated />
 			<ButtonIcon name="Github" url="https://github.com/muhmed-abdelaziem" iconName="github" isBlank animated />
 		</div>
-		<a class="absolute bottom-[-30px] left-1/2 transform -translate-x-1/2" href="#about" aria-label={tr.hero.ariaDown}>
+		<a class="absolute bottom-4 left-1/2 transform -translate-x-1/2" href="#about" aria-label={tr.hero.ariaDown}>
 			<Icon
 				name="arrow-down"
-				class="text-5xl mt-4 text-gray-600 cursor-pointer animate-bounce duration-500 hover:text-gray-200"
+				class="text-4xl text-gray-600 cursor-pointer animate-bounce duration-500 hover:text-gray-200"
 				aria-label={tr.hero.ariaDown}
 			/>
 		</a>

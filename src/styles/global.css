@@ -144,8 +144,8 @@ a.active {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 280px;
-  height: 280px;
+  width: clamp(180px, 28vh, 260px);
+  height: clamp(180px, 28vh, 260px);
   background-color: #64ffda; /* لون الأخضر النيون المتناسق مع براندك */
   border-radius: 50%;
   position: relative;
