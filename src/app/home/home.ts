@@ -31,6 +31,12 @@ export class Home {
     const all = this.c().more.projects;
     return f === 'all' ? all : all.filter((p) => p.category === f);
   });
+  protected selectFilter(f: Filter, event: Event): void {
+    this.filter.set(f);
+    // On phones the filter row scrolls sideways: bring the tapped button fully into view.
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    (event.currentTarget as HTMLElement).scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+  }
   protected count(f: Filter): number {
     const all = this.c().more.projects;
     return f === 'all' ? all.length : all.filter((p) => p.category === f).length;

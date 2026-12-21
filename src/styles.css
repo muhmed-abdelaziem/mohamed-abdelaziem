@@ -300,3 +300,15 @@ h1,h2,h3,p{margin:0}
 .pop-in{animation:pop-in .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--n,0) * 60ms)}
 @keyframes pop-in{from{opacity:0;transform:translateY(16px) scale(.98)}}
 @media (prefers-reduced-motion:reduce){.pop-in{animation:none}.filter{transition:none}}
+
+/* Mobile: the filter is one row that scrolls sideways, edge to edge. */
+@media (max-width:720px){
+  .more-sec .work-head{flex-direction:column;flex-wrap:nowrap;align-items:stretch}
+  .filters{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+    margin-inline:-24px;padding-inline:24px;padding-block:2px;scroll-padding-inline:24px;scroll-snap-type:x proximity}
+  .filters::-webkit-scrollbar{display:none}
+  .filter{flex:none;white-space:nowrap;scroll-snap-align:start}
+}
+@media (max-width:720px){
+  .more-sec > *, .more-sec .work-head > *, .filters{min-width:0}
+}

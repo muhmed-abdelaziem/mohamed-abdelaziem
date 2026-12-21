@@ -129,7 +129,7 @@
       </div>
       <div class="filters" role="group" [attr.aria-label]="t.more.filterLabel">
         @for (f of filterKeys; track f) {
-          <button type="button" class="filter" [class.on]="filter() === f" [attr.aria-pressed]="filter() === f" (click)="filter.set(f)">
+          <button type="button" class="filter" [class.on]="filter() === f" [attr.aria-pressed]="filter() === f" (click)="selectFilter(f, $event)">
             {{ t.more.filters[f] }}<span class="filter-n">{{ count(f) }}</span>
           </button>
         }
