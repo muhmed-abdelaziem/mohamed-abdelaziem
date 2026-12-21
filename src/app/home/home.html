@@ -1,0 +1,183 @@
+@let t = c();
+@let ar = t.lang === 'ar';
+@let ltrInAr = ar ? 'ltr' : null;
+
+<a class="skip" routerLink="." fragment="main">{{ t.skip }}</a>
+
+<header class="wrap site-header enter" style="--i: 0">
+  <a class="logo" routerLink="." fragment="top" [attr.aria-label]="t.nav.home">
+    <img src="/assets/img/ma-wordmark-on-dark.svg" alt="MA" width="52" height="28" />
+  </a>
+  <nav class="nav" [attr.aria-label]="t.nav.label">
+    <a routerLink="." fragment="work">{{ t.nav.work }}</a>
+    <a routerLink="." fragment="services">{{ t.nav.services }}</a>
+    <a routerLink="." fragment="about">{{ t.nav.about }}</a>
+    <a routerLink="." fragment="contact">{{ t.nav.contact }}</a>
+  </nav>
+  <div class="header-actions">
+    <a class="lang" [routerLink]="t.langSwitch.href" [attr.hreflang]="t.langSwitch.hreflang" [attr.lang]="t.langSwitch.hreflang" [attr.aria-label]="t.langSwitch.aria">{{ t.langSwitch.label }}</a>
+    <a class="btn btn-ghost" routerLink="." fragment="contact">{{ t.talk }}</a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section id="top" class="wrap hero">
+    <div class="hero-copy">
+      <p class="lbl enter" style="--i: 1" [attr.dir]="ltrInAr">{{ t.hero.label }}</p>
+      <h1>
+        <span class="enter line" style="--i: 2">{{ t.hero.line1 }}</span><br />
+        <span class="enter line" style="--i: 3">{{ t.hero.line2 }}<span class="cur" aria-hidden="true"></span></span>
+      </h1>
+      <p class="hero-lead enter" style="--i: 4">{{ t.hero.lead }}</p>
+      <div class="hero-ctas enter" style="--i: 5">
+        <a class="btn btn-light" routerLink="." fragment="contact"><span>{{ t.hero.start }}</span></a>
+        <a class="btn btn-ghost" routerLink="." fragment="work">{{ t.hero.work }}</a>
+        <span class="avail"><i class="dot dot-pulse" aria-hidden="true"></i>{{ t.hero.available }}</span>
+      </div>
+    </div>
+
+    <div class="card term term-hero enter" style="--i: 3" dir="ltr" role="img" [attr.aria-label]="t.hero.codeAria">
+      <div class="term-bar"><span>~/mohamed/<b>profile.ts</b></span><span>TypeScript</span></div>
+      <pre aria-hidden="true">@for (line of codeLines(); track $index) {<span class="code-line" [style.--l]="$index">@for (tok of line; track $index) {<span [class]="tok.cls">{{ tok.text }}</span>}</span>}</pre>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="wrap" [attr.aria-label]="t.statsAria">
+    <div class="stats">
+      @for (s of t.stats; track $index) {
+        <div [appReveal]="$index">
+          <p class="stat-num" [appCountUp]="s.value" [prefix]="s.prefix ?? ''" [suffix]="s.suffix ?? ''">{{ s.prefix ?? '' }}{{ s.value }}{{ s.suffix ?? '' }}</p>
+          <p class="stat-lbl">{{ s.label }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Stack -->
+  <section class="wrap sec stack-sec stack-16" aria-labelledby="stack-lbl">
+    <p class="lbl" id="stack-lbl" [attr.dir]="ltrInAr" appReveal>{{ t.stackLabel }}</p>
+    <div class="tags stack-tags" [attr.dir]="ltrInAr">
+      @for (tag of t.stack; track tag.name) {
+        <span class="tag" [class.on]="tag.on" [appReveal]="$index % 7"><i></i>{{ tag.name }}</span>
+      }
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="wrap sec stack-32">
+    <div class="sec-head" appReveal><p class="lbl" [attr.dir]="ltrInAr">{{ t.services.label }}</p><h2 class="h2">{{ t.services.title }}</h2></div>
+    <div class="grid-services">
+      @for (s of t.services.items; track s.title) {
+        <div class="card service lift" [appReveal]="$index">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#c6f135" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            @switch (s.icon) {
+              @case ('code') { <path d="m16 18 6-6-6-6" /><path d="m8 6-6 6 6 6" /> }
+              @case ('bag') { <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /> }
+              @case ('chart') { <path d="M3 3v18h18" /><path class="draw" d="M7 15l4-4 3 3 5-6" /> }
+              @case ('bolt') { <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" /> }
+            }
+          </svg>
+          <h3 class="h3">{{ s.title }}</h3>
+          <p>{{ s.text }}</p>
+          <div class="tags">@for (tag of s.tags; track tag) {<span class="tag">{{ tag }}</span>}</div>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section id="work" class="wrap sec stack-32">
+    <div class="work-head" appReveal>
+      <div class="sec-head"><p class="lbl" [attr.dir]="ltrInAr">{{ t.work.label }}</p><h2 class="h2">{{ t.work.title }}</h2></div>
+      <a class="all-link" [href]="repos" target="_blank" rel="noopener">{{ t.work.all }}</a>
+    </div>
+    <div class="grid-work">
+      @for (p of t.work.projects; track p.slug) {
+        <article class="card project lift" [appReveal]="$index % 2">
+          <div class="term-bar" dir="ltr">
+            <span>~/work/<b>{{ p.slug }}</b></span>
+            <span class="status"><i class="dot" aria-hidden="true"></i>{{ p.status }}</span>
+          </div>
+          <a class="shot" [href]="p.link.href" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img [src]="'/assets/img/projects/' + p.image + '.webp'" alt="" width="1200" height="675" loading="lazy" decoding="async" />
+          </a>
+          <div class="project-body">
+            <h3>{{ p.name }}</h3>
+            <p>{{ p.result }}</p>
+            <div class="tags">@for (tag of p.stack; track tag) {<span class="tag">{{ tag }}</span>}</div>
+            <div class="project-links">
+              <a class="primary" [href]="p.link.href" target="_blank" rel="noopener">{{ p.link.label }}</a>
+              @if (p.code) {
+                <a class="secondary" [href]="p.code.href" target="_blank" rel="noopener">{{ p.code.label }}</a>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="wrap sec stack-32" aria-labelledby="process-h">
+    <div class="sec-head" appReveal><p class="lbl" [attr.dir]="ltrInAr">{{ t.process.label }}</p><h2 class="h2" id="process-h">{{ t.process.title }}</h2></div>
+    <div class="grid-steps">
+      @for (s of t.process.steps; track $index) {
+        <div class="step" [appReveal]="$index">
+          <span class="step-num">{{ ($index + 1).toString().padStart(2, '0') }}</span>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.text }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="wrap sec about">
+    <div class="portrait-frame" appReveal>
+      <img class="portrait" src="/assets/img/portrait.jpg" [alt]="t.about.photoAlt" width="900" height="1125" loading="lazy" decoding="async" />
+    </div>
+    <div class="about-copy" [appReveal]="1">
+      <p class="lbl" [attr.dir]="ltrInAr">{{ t.about.label }}</p>
+      <h2 class="h2">{{ t.about.title }}</h2>
+      <p class="about-lead">{{ t.about.text }}</p>
+      <div class="jobs">
+        @for (j of t.about.jobs; track j.company) {
+          <div class="job"><span><b>{{ j.company }}</b> <span class="muted">· {{ j.role }}</span></span><span class="job-date" dir="ltr">{{ j.dates }}</span></div>
+        }
+      </div>
+      <div class="stack-12">
+        <p class="lbl" [attr.dir]="ltrInAr">{{ t.about.trainingLabel }}</p>
+        <div class="tags">@for (tr of t.about.training; track tr) {<span class="tag" dir="ltr">{{ tr }}</span>}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="wrap contact-sec">
+    <div class="card contact" appReveal>
+      <div class="contact-copy">
+        <p class="lbl" [attr.dir]="ltrInAr">{{ t.contact.label }}</p>
+        <h2>{{ t.contact.title }}</h2>
+        <p class="contact-lead">{{ t.contact.text }}</p>
+        <div class="hero-ctas">
+          <a class="btn btn-volt" [href]="t.contact.rows[0].href">{{ t.contact.start }}</a>
+          <a class="btn btn-ghost" [href]="t.contact.rows[1].href" target="_blank" rel="noopener">{{ t.contact.whatsapp }}</a>
+        </div>
+      </div>
+      <div class="contact-list">
+        @for (r of t.contact.rows; track r.href) {
+          <a [href]="r.href" [attr.target]="r.href.startsWith('mailto:') ? null : '_blank'" [attr.rel]="r.href.startsWith('mailto:') ? null : 'noopener'">
+            <span>{{ r.key }}</span><span dir="ltr">{{ r.value }}</span>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap site-footer">
+  <div class="brand"><img src="/assets/img/ma-symbol.svg" alt="" width="32" height="32" /><small>{{ t.footer.copy }}</small></div>
+  <span class="muted footer-tag" [class.mono]="!ar">{{ t.footer.tagline }}</span>
+</footer>

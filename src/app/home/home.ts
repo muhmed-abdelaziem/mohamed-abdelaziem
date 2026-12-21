@@ -1,0 +1,66 @@
+import { Component, DOCUMENT, computed, effect, inject, input } from '@angular/core';
+import { Meta, Title } from '@angular/platform-browser';
+import { RouterLink } from '@angular/router';
+import { CONTENT, GITHUB_REPOS, Lang } from '../content/content';
+import { CountUp, Reveal } from '../motion/motion';
+
+interface Token {
+  cls: string;
+  text: string;
+}
+
+const TOKEN_CLASS: Record<string, string> = { k: 'c-kw', s: 'c-str', n: 'c-num', t: '' };
+
+@Component({
+  selector: 'app-home',
+  imports: [RouterLink, Reveal, CountUp],
+  templateUrl: './home.html',
+})
+export class Home {
+  /** Set from the route's data (see app.routes.ts). */
+  readonly lang = input<Lang>('en');
+
+  protected readonly c = computed(() => CONTENT[this.lang()]);
+  protected readonly repos = GITHUB_REPOS;
+  protected readonly codeLines = computed<Token[][]>(() =>
+    this.c().code.map((line) =>
+      line.map((tok) => {
+        const i = tok.indexOf(':');
+        return { cls: TOKEN_CLASS[tok.slice(0, i)] ?? '', text: tok.slice(i + 1) };
+      }),
+    ),
+  );
+
+  constructor() {
+    const doc = inject(DOCUMENT);
+    const title = inject(Title);
+    const meta = inject(Meta);
+
+    effect(() => {
+      const c = this.c();
+      const html = doc.documentElement;
+      html.lang = c.lang;
+      html.dir = c.dir;
+
+      title.setTitle(c.meta.title);
+      meta.updateTag({ name: 'description', content: c.meta.description });
+      meta.updateTag({ property: 'og:title', content: c.meta.title });
+      meta.updateTag({ property: 'og:description', content: c.meta.description });
+      meta.updateTag({ property: 'og:locale', content: c.lang === 'ar' ? 'ar_EG' : 'en_US' });
+
+      // hreflang alternates, so search engines pair the two languages.
+      doc.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((l) => l.remove());
+      for (const [hreflang, href] of [
+        ['en', '/'],
+        ['ar', '/ar'],
+        ['x-default', '/'],
+      ]) {
+        const link = doc.createElement('link');
+        link.rel = 'alternate';
+        link.hreflang = hreflang;
+        link.href = href;
+        doc.head.appendChild(link);
+      }
+    });
+  }
+}
