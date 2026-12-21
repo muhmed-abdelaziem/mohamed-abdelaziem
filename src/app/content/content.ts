@@ -9,6 +9,19 @@ export interface Project {
   image: string;
   link: { href: string; label: string };
   code?: { href: string; label: string };
+  category?: Category;
+}
+
+export type Category = 'app' | 'store' | 'clinic';
+export type Filter = 'all' | Category;
+
+export interface MoreWork {
+  label: string;
+  title: string;
+  intro: string;
+  filterLabel: string;
+  filters: Record<Filter, string>;
+  projects: Project[];
 }
 
 export interface Content {
@@ -40,6 +53,7 @@ export interface Content {
     items: { icon: 'code' | 'bag' | 'chart' | 'bolt'; title: string; text: string; tags: string[] }[];
   };
   work: { label: string; title: string; all: string; projects: Project[] };
+  more: MoreWork;
   process: { label: string; title: string; steps: { title: string; text: string }[] };
   about: {
     label: string;
@@ -81,6 +95,97 @@ const STACK = [
     (name) => ({ name }),
   ),
 ];
+
+// The rest of the real projects (from the previous portfolio), shown under "More projects".
+type MoreBase = Omit<Project, 'name' | 'result' | 'link' | 'code' | 'status'> & {
+  href: string;
+  repo?: string;
+  category: Category;
+  text: Record<Lang, { name: string; result: string }>;
+};
+
+const MORE: MoreBase[] = [
+  {
+    slug: 'dr-huda-clinic', category: 'clinic', image: 'huda', href: 'https://drhudaalmusalem.com/',
+    stack: ['WordPress', 'WooCommerce', 'Elementor', 'WP Rocket'],
+    text: {
+      en: { name: 'Dr. Huda Al Musalem Clinic', result: 'Patients read about each service, then book or send an inquiry online, with payment built in.' },
+      ar: { name: 'عيادة د. هدى المسلم', result: 'يطّلع المرضى على كل خدمة، ثم يحجزون أو يرسلون استفسارهم عبر الإنترنت، مع إمكانية الدفع الإلكتروني.' },
+    },
+  },
+  {
+    slug: 'alhilal-labs', category: 'clinic', image: 'hilal', href: 'https://alhilalmedlabs.com/',
+    stack: ['WordPress', 'WooCommerce', 'Elementor', 'Telr'],
+    text: {
+      en: { name: 'Alhilal Medical Labs', result: 'Visitors compare lab test packages and pay online through Telr, with clear details for every screening.' },
+      ar: { name: 'مختبرات الهلال الطبية', result: 'يقارن الزوار باقات التحاليل ويدفعون عبر الإنترنت من خلال Telr، مع تفاصيل واضحة لكل فحص.' },
+    },
+  },
+  {
+    slug: 'wethaq-store', category: 'store', image: 'wethaq', href: 'https://wethaqstore.com/',
+    stack: ['Shopify', 'Liquid', 'Shopify Flow', 'Loox'],
+    text: {
+      en: { name: 'Wethaq Store', result: 'A modest-fashion store built to convert: seasonal collections, targeted promotions, reviews and WhatsApp automation.' },
+      ar: { name: 'متجر وثاق', result: 'متجر أزياء محتشمة مصمم لرفع المبيعات: مجموعات موسمية، وعروض ترويجية موجّهة، وتقييمات، وأتمتة عبر واتساب.' },
+    },
+  },
+  {
+    slug: 'crm', category: 'app', image: 'crm', href: 'https://crm-frontend-liard-eight.vercel.app/',
+    repo: 'https://github.com/muhmed-abdelaziem/crm-frontend',
+    stack: ['Angular', 'TypeScript', 'RxJS', 'PrimeNG'],
+    text: {
+      en: { name: 'CRM for sales teams', result: 'Teams track deals, leads, customers and daily tasks in one fast dashboard.' },
+      ar: { name: 'نظام CRM لفرق المبيعات', result: 'تتابع الفرق الصفقات والعملاء المحتملين والعملاء والمهام اليومية في لوحة تحكم واحدة سريعة.' },
+    },
+  },
+  {
+    slug: 'e-commerce-app', category: 'app', image: 'e-commerce', href: 'https://e-commerce-61cz.vercel.app/#/home',
+    repo: 'https://github.com/muhmed-abdelaziem/E-Commerce',
+    stack: ['Angular', 'TypeScript', 'RxJS', 'Tailwind CSS'],
+    text: {
+      en: { name: 'E-Commerce App', result: 'Shoppers browse the catalog and manage a live cart, all connected to a REST API.' },
+      ar: { name: 'تطبيق متجر إلكتروني', result: 'يتصفح المتسوقون المنتجات ويديرون سلة مشترياتهم لحظيًا، مع ربط كامل بواجهة REST API.' },
+    },
+  },
+  {
+    slug: 'enquiry-system', category: 'app', image: 'enquiry', href: 'https://enquiry-system.vercel.app/',
+    repo: 'https://github.com/muhmed-abdelaziem/Enquiry_system',
+    stack: ['Angular', 'TypeScript', 'RxJS', 'Tailwind CSS'],
+    text: {
+      en: { name: 'Enquiry Management System', result: 'Staff sign in securely, follow every enquiry and service request, and get instant notifications.' },
+      ar: { name: 'نظام إدارة الاستفسارات', result: 'يسجّل الموظفون دخولهم بأمان، ويتابعون كل استفسار وطلب خدمة، ويتلقون تنبيهات فورية.' },
+    },
+  },
+  {
+    slug: 'fees-tracker', category: 'app', image: 'fees', href: 'https://fees-tracker-app.vercel.app/login',
+    repo: 'https://github.com/muhmed-abdelaziem/Fees-Tracker-App',
+    stack: ['Angular', 'TypeScript', 'RxJS', 'Tailwind CSS'],
+    text: {
+      en: { name: 'Fees Tracker', result: 'Admins track student fees, enrollments and batches, with a full record of every payment.' },
+      ar: { name: 'متتبّع الرسوم الدراسية', result: 'يتابع المسؤولون رسوم الطلاب والتسجيلات والدفعات، مع سجل كامل لكل عملية دفع.' },
+    },
+  },
+  {
+    slug: 'note-app', category: 'app', image: 'notes', href: 'https://note-app-sage-nu.vercel.app/',
+    repo: 'https://github.com/muhmed-abdelaziem/NoteApp',
+    stack: ['Angular', 'TypeScript', 'RxJS', 'Tailwind CSS'],
+    text: {
+      en: { name: 'Note App', result: 'Create, edit and organize notes in a clean, fast interface.' },
+      ar: { name: 'تطبيق الملاحظات', result: 'أنشئ ملاحظاتك وعدّلها ونظّمها في واجهة نظيفة وسريعة.' },
+    },
+  },
+];
+
+function moreProjects(lang: Lang): Project[] {
+  const open = lang === 'ar' ? { site: 'زيارة الموقع ↗', app: 'افتح التطبيق ↗', code: 'الكود ↗' } : { site: 'Visit site ↗', app: 'Open app ↗', code: 'Code ↗' };
+  return MORE.map(({ text, href, repo, ...p }) => ({
+    ...p,
+    status: 'live',
+    ...text[lang],
+    link: { href, label: p.category === 'app' ? open.app : open.site },
+    code: repo ? { href: repo, label: open.code } : undefined,
+  }));
+}
 
 const TRAINING = ['MEAN Stack · NTI', 'Full Stack · ITI', 'Frontend Angular · Route', 'Freelancing · ITIDA'];
 
@@ -175,6 +280,14 @@ export const CONTENT: Record<Lang, Content> = {
           code: { href: LINKS.lookakCode, label: 'Code on GitHub ↗' },
         },
       ],
+    },
+    more: {
+      label: '// MORE PROJECTS',
+      title: 'More from the workshop.',
+      intro: 'Medical sites, stores and web apps, each one live and clickable.',
+      filterLabel: 'Filter projects',
+      filters: { all: 'All', app: 'Web apps', store: 'Stores', clinic: 'Medical sites' },
+      projects: moreProjects('en'),
     },
     process: {
       label: '// HOW I WORK',
@@ -288,6 +401,14 @@ export const CONTENT: Record<Lang, Content> = {
           code: { href: LINKS.lookakCode, label: 'الكود على GitHub ↗' },
         },
       ],
+    },
+    more: {
+      label: 'MORE PROJECTS //',
+      title: 'المزيد من أعمالي.',
+      intro: 'مواقع طبية ومتاجر وتطبيقات ويب، جميعها منشورة ويمكنك تجربتها.',
+      filterLabel: 'تصفية المشاريع',
+      filters: { all: 'الكل', app: 'تطبيقات ويب', store: 'متاجر', clinic: 'مواقع طبية' },
+      projects: moreProjects('ar'),
     },
     process: {
       label: 'HOW I WORK //',

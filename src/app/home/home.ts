@@ -1,7 +1,7 @@
-import { Component, DOCUMENT, computed, effect, inject, input } from '@angular/core';
+import { Component, DOCUMENT, computed, effect, inject, input, signal } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-import { CONTENT, GITHUB_REPOS, Lang } from '../content/content';
+import { CONTENT, Filter, GITHUB_REPOS, Lang } from '../content/content';
 import { CountUp, Reveal } from '../motion/motion';
 
 interface Token {
@@ -22,6 +22,19 @@ export class Home {
 
   protected readonly c = computed(() => CONTENT[this.lang()]);
   protected readonly repos = GITHUB_REPOS;
+
+  /** "More projects" filter. */
+  protected readonly filter = signal<Filter>('all');
+  protected readonly filterKeys: Filter[] = ['all', 'app', 'store', 'clinic'];
+  protected readonly moreShown = computed(() => {
+    const f = this.filter();
+    const all = this.c().more.projects;
+    return f === 'all' ? all : all.filter((p) => p.category === f);
+  });
+  protected count(f: Filter): number {
+    const all = this.c().more.projects;
+    return f === 'all' ? all.length : all.filter((p) => p.category === f).length;
+  }
   protected readonly codeLines = computed<Token[][]>(() =>
     this.c().code.map((line) =>
       line.map((tok) => {
