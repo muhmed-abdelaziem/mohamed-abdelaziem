@@ -106,6 +106,14 @@ type MoreBase = Omit<Project, 'name' | 'result' | 'link' | 'code' | 'status'> & 
 
 const MORE: MoreBase[] = [
   {
+    slug: 'sahret-domino', category: 'app', image: 'sahret-domino', href: 'https://sahret-domino.vercel.app/',
+    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Web Push'],
+    text: {
+      en: { name: 'Sahret Domino: league app for café nights', result: 'Friends log each round from their phones, and no score counts until the referee approves it. Standings update on their own, with notifications and a visible record of every edit.' },
+      ar: { name: 'سهرة دومنة: تطبيق دوري الدومينو', result: 'يسجّل الأصدقاء نتيجة كل دور من هواتفهم، ولا تُحتسب أي نتيجة قبل اعتماد الحكم. يتحدّث الترتيب تلقائيًا، مع إشعارات وسجل ظاهر لكل تعديل.' },
+    },
+  },
+  {
     slug: 'dr-huda-clinic', category: 'clinic', image: 'huda', href: 'https://drhudaalmusalem.com/',
     stack: ['WordPress', 'WooCommerce', 'Elementor', 'WP Rocket'],
     text: {
