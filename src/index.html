@@ -11,8 +11,38 @@
     <meta property="og:image" content="/assets/img/portrait.jpg" />
     <link rel="icon" type="image/svg+xml" href="/assets/img/ma-symbol.svg" />
     <link rel="preload" href="/assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Loading screen: only with JavaScript, gone once the page has loaded (4 s at most). -->
+    <style>
+      #splash{display:none}
+      .loading{overflow:hidden}
+      .loading #splash,.loaded #splash{display:grid;place-content:center;justify-items:center;gap:22px;position:fixed;inset:0;z-index:100;background:#0a0d12}
+      .loaded #splash{animation:splash-out .45s ease both;pointer-events:none}
+      #splash img{display:block;animation:splash-in .5s cubic-bezier(.2,.7,.2,1) both}
+      #splash i{display:block;width:120px;height:3px;border-radius:3px;overflow:hidden;background:#243040}
+      #splash i::after{content:"";display:block;width:40%;height:100%;border-radius:3px;background:#c6f135;animation:splash-bar 1s ease-in-out infinite alternate}
+      .loading .enter,.loading .code-line{animation-play-state:paused!important}
+      @keyframes splash-in{from{opacity:0;transform:scale(.9)}}
+      @keyframes splash-out{to{opacity:0;visibility:hidden}}
+      @keyframes splash-bar{from{transform:translateX(0)}to{transform:translateX(150%)}}
+      @media (prefers-reduced-motion:reduce){#splash img,#splash i::after{animation:none}}
+    </style>
+    <script>
+      (function (root) {
+        root.classList.add('loading');
+        var start = Date.now(), done = false;
+        function finish() {
+          if (done) return;
+          done = true;
+          root.classList.replace('loading', 'loaded');
+          setTimeout(function () { root.classList.remove('loaded'); }, 500);
+        }
+        addEventListener('load', function () { setTimeout(finish, Math.max(0, 700 - (Date.now() - start))); });
+        setTimeout(finish, 4000);
+      })(document.documentElement);
+    </script>
   </head>
   <body>
+    <div id="splash" aria-hidden="true" dir="ltr"><img src="/assets/img/ma-symbol.svg" alt="" width="112" height="112" /><i></i></div>
     <app-root></app-root>
   </body>
 </html>

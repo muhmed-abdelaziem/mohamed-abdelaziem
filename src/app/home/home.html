@@ -12,6 +12,7 @@
     <a routerLink="." fragment="work">{{ t.nav.work }}</a>
     <a routerLink="." fragment="services">{{ t.nav.services }}</a>
     <a routerLink="." fragment="about">{{ t.nav.about }}</a>
+    <a routerLink="." fragment="certificates">{{ t.nav.certificates }}</a>
     <a routerLink="." fragment="contact">{{ t.nav.contact }}</a>
   </nav>
   <div class="header-actions">
@@ -33,6 +34,7 @@
       <div class="hero-ctas enter" style="--i: 5">
         <a class="btn btn-light" routerLink="." fragment="contact"><span>{{ t.hero.start }}</span></a>
         <a class="btn btn-ghost" routerLink="." fragment="work">{{ t.hero.work }}</a>
+        <a class="btn btn-cv" [href]="cvFile" download>{{ t.cv }}</a>
         <span class="avail"><i class="dot dot-pulse" aria-hidden="true"></i>{{ t.hero.available }}</span>
       </div>
     </div>
@@ -193,6 +195,27 @@
         <p class="lbl" [attr.dir]="ltrInAr">{{ t.about.trainingLabel }}</p>
         <div class="tags">@for (tr of t.about.training; track tr) {<span class="tag" dir="ltr">{{ tr }}</span>}</div>
       </div>
+      <div><a class="btn btn-ghost" [href]="cvFile" download>{{ t.cv }}</a></div>
+    </div>
+  </section>
+
+  <!-- Certificates -->
+  <section id="certificates" class="wrap sec stack-32" aria-labelledby="certs-h">
+    <div class="sec-head" appReveal><p class="lbl" [attr.dir]="ltrInAr">{{ t.certificates.label }}</p><h2 class="h2" id="certs-h">{{ t.certificates.title }}</h2></div>
+    <div class="grid-certs">
+      @for (x of t.certificates.items; track x.slug) {
+        <article class="card cert lift" [appReveal]="$index">
+          <button type="button" class="cert-mat" (click)="openCert(x)" [attr.aria-label]="t.certificates.view + ': ' + x.title + ', ' + x.issuer">
+            <img [src]="'/assets/img/certificates/' + x.slug + '.webp'" alt="" [attr.width]="x.width" [attr.height]="x.height" loading="lazy" decoding="async" />
+            <span class="cert-view" aria-hidden="true">{{ t.certificates.view }}</span>
+          </button>
+          <div class="cert-body">
+            <p class="cert-meta"><b dir="ltr">{{ x.issuer }}</b>@if (x.date) {<span>{{ x.date }}</span>}</p>
+            <h3>{{ x.title }}</h3>
+            <p>{{ x.detail }}</p>
+          </div>
+        </article>
+      }
     </div>
   </section>
 
@@ -218,6 +241,13 @@
     </div>
   </section>
 </main>
+
+<dialog #certDialog class="cert-dialog" (click)="certDialog.close()" (close)="cert.set(null)" [attr.aria-label]="cert()?.title">
+  @if (cert(); as x) {
+    <img [src]="'/assets/img/certificates/' + x.slug + '.webp'" [alt]="x.title + ', ' + x.issuer" [attr.width]="x.width" [attr.height]="x.height" (click)="$event.stopPropagation()" />
+  }
+  <button type="button" class="btn btn-light">{{ t.certificates.close }}</button>
+</dialog>
 
 <footer class="wrap site-footer">
   <div class="brand"><img src="/assets/img/ma-symbol.svg" alt="" width="32" height="32" /><small>{{ t.footer.copy }}</small></div>

@@ -312,3 +312,38 @@ h1,h2,h3,p{margin:0}
 @media (max-width:720px){
   .more-sec > *, .more-sec .work-head > *, .filters{min-width:0}
 }
+
+/* ---------- CV button ---------- */
+.btn-cv{border:1px solid var(--volt);color:var(--volt)}
+.btn-cv:hover{background:var(--volt-soft);color:var(--volt)}
+
+/* ---------- Certificates: each one hangs on a dark mat, whole and uncropped ---------- */
+.grid-certs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+@media (max-width:1100px){.grid-certs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.grid-certs{grid-template-columns:minmax(0,1fr)}}
+.cert{overflow:hidden;display:flex;flex-direction:column}
+.cert-mat{position:relative;display:grid;place-items:center;width:100%;height:240px;padding:20px;border:0;border-bottom:1px solid var(--line);cursor:zoom-in;font:inherit;color:inherit;
+  background:var(--dots) 0 0/16px 16px,var(--surface-sunk)}
+.cert-mat img{display:block;width:auto;height:auto;max-width:100%;max-height:200px;border-radius:3px;box-shadow:0 0 0 1px #ffffff1f,0 14px 30px #000000a6;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.cert-mat:hover img{transform:translateY(-3px) scale(1.03)}
+.cert-mat:focus-visible{outline:2px solid var(--focus);outline-offset:-3px;border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+.cert-view{position:absolute;bottom:12px;inset-inline-end:12px;background:var(--volt);color:var(--on-volt);border-radius:var(--radius-sm);padding:4px 10px;font-size:13px;line-height:20px;font-weight:500;opacity:0;transition:opacity .25s ease}
+.cert-mat:hover .cert-view,.cert-mat:focus-visible .cert-view{opacity:1}
+.cert-body{padding:20px;display:flex;flex-direction:column;gap:8px}
+.cert-body h3{font-family:var(--font-display);font-size:19px;line-height:26px;font-weight:600}
+.cert-body p{color:var(--text-muted);font-size:14px;line-height:22px}
+.cert-body .cert-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:13px;line-height:20px}
+.cert-meta b{font-family:var(--font-mono);font-weight:600;color:var(--volt)}
+[dir="rtl"] .cert-body h3{font-family:var(--font-sans);font-weight:700;line-height:30px}
+[dir="rtl"] .cert-body p{line-height:26px}
+.cert-dialog{border:0;padding:0;background:none;max-width:none;max-height:none;width:100%;height:100%;color:var(--text)}
+.cert-dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.cert-dialog::backdrop{background:#05070af2}
+.cert-dialog img{display:block;width:min(92vw,960px);height:auto;max-height:calc(100dvh - 110px);object-fit:contain}
+.cert-dialog .btn{border:0;cursor:pointer}
+html:has(.cert-dialog[open]){overflow:hidden}
+@media (prefers-reduced-motion:reduce){.cert-mat img,.cert-mat:hover img{transition:none;transform:none}}
+
+/* Tablet: five links still fit on one header row. */
+@media (max-width:900px){.nav{gap:18px}.site-header{gap:16px}.lang{padding-inline:4px}}
+@media (max-width:900px) and (min-width:721px){.wrap{padding-left:32px;padding-right:32px}}

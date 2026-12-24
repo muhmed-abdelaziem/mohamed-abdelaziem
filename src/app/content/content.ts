@@ -15,6 +15,16 @@ export interface Project {
 export type Category = 'app' | 'store' | 'clinic';
 export type Filter = 'all' | Category;
 
+export interface Certificate {
+  slug: string;
+  width: number;
+  height: number;
+  issuer: string;
+  title: string;
+  detail: string;
+  date?: string;
+}
+
 export interface MoreWork {
   label: string;
   title: string;
@@ -29,9 +39,10 @@ export interface Content {
   dir: 'ltr' | 'rtl';
   meta: { title: string; description: string };
   skip: string;
-  nav: { work: string; services: string; about: string; contact: string; label: string; home: string };
+  nav: { work: string; services: string; about: string; certificates: string; contact: string; label: string; home: string };
   langSwitch: { label: string; href: string; aria: string; hreflang: Lang };
   talk: string;
+  cv: string;
   hero: {
     label: string;
     line1: string;
@@ -64,6 +75,7 @@ export interface Content {
     trainingLabel: string;
     training: string[];
   };
+  certificates: { label: string; title: string; view: string; close: string; items: Certificate[] };
   contact: {
     label: string;
     title: string;
@@ -197,6 +209,43 @@ function moreProjects(lang: Lang): Project[] {
 
 const TRAINING = ['MEAN Stack · NTI', 'Full Stack · ITI', 'Frontend Angular · Route', 'Freelancing · ITIDA'];
 
+/** The CV behind every "Download CV" button. Replace the file in public/files to update it. */
+export const CV_FILE = '/files/Mohamed-Abdelaziem-CV.pdf';
+
+// Certificates: details as printed on each one.
+const CERTIFICATES: (Omit<Certificate, 'title' | 'detail' | 'date'> & { text: Record<Lang, Pick<Certificate, 'title' | 'detail' | 'date'>> })[] = [
+  {
+    slug: 'nti', width: 563, height: 396, issuer: 'NTI',
+    text: {
+      en: { title: 'MEAN Stack Web Developer', detail: 'Digital Egypt Youth career accelerator: 90 technical hours and 30 freelancing hours, with a 97% score.', date: 'Aug to Nov 2025' },
+      ar: { title: 'مطوّر ويب MEAN Stack', detail: 'برنامج شباب مصر الرقمية: 90 ساعة تقنية و30 ساعة عمل حر، بنتيجة 97%.', date: 'أغسطس إلى نوفمبر 2025' },
+    },
+  },
+  {
+    slug: 'iti', width: 1086, height: 1448, issuer: 'ITI',
+    text: {
+      en: { title: 'Full Stack Web Development using PHP', detail: '120 hours of client-side technologies, PHP, Laravel and MySQL.', date: 'Jun to Jul 2025' },
+      ar: { title: 'تطوير الويب المتكامل باستخدام PHP', detail: '120 ساعة في تقنيات الواجهة وPHP وLaravel وMySQL.', date: 'يونيو إلى يوليو 2025' },
+    },
+  },
+  {
+    slug: 'route', width: 580, height: 408, issuer: 'Route',
+    text: {
+      en: { title: 'Frontend Development Diploma', detail: 'Full frontend diploma at Route IT Training Center.', date: 'Sep 2025' },
+      ar: { title: 'دبلومة تطوير الواجهات الأمامية', detail: 'دبلومة الواجهات الأمامية من مركز Route للتدريب.', date: 'سبتمبر 2025' },
+    },
+  },
+  {
+    slug: 'itida', width: 1280, height: 900, issuer: 'ITIDA Gigs',
+    text: {
+      en: { title: 'Freelance Training Program', detail: 'A 3-month freelancing program by ITIDA and EYouth.' },
+      ar: { title: 'برنامج التدريب على العمل الحر', detail: 'برنامج مدته 3 أشهر من ITIDA وEYouth.' },
+    },
+  },
+];
+
+const certificates = (lang: Lang): Certificate[] => CERTIFICATES.map(({ text, ...c }) => ({ ...c, ...text[lang] }));
+
 // Code card lines. Each token is "k:" keyword/comment, "s:" string, "n:" number, "t:" plain text.
 const codeLines = (last: string[][]): string[][] => [
   ['k:const', 't: mohamed = {'],
@@ -220,9 +269,10 @@ export const CONTENT: Record<Lang, Content> = {
         'Mohamed Abdelaziem, software engineer. Web apps, SaaS products, dashboards, online stores and automations for clients in Egypt, the Gulf and worldwide.',
     },
     skip: 'Skip to content',
-    nav: { work: 'Work', services: 'Services', about: 'About', contact: 'Contact', label: 'Main', home: 'MA, home' },
+    nav: { work: 'Work', services: 'Services', about: 'About', certificates: 'Certificates', contact: 'Contact', label: 'Main', home: 'MA, home' },
     langSwitch: { label: 'EN / ع', href: '/ar', aria: 'العربية', hreflang: 'ar' },
     talk: "Let's talk",
+    cv: 'Download CV ↓',
     hero: {
       label: '// SOFTWARE ENGINEER',
       line1: 'Calm mind.',
@@ -319,6 +369,7 @@ export const CONTENT: Record<Lang, Content> = {
       trainingLabel: '// TRAINING',
       training: TRAINING,
     },
+    certificates: { label: '// CERTIFICATES', title: 'Trained, tested, certified.', view: 'View certificate', close: 'Close', items: certificates('en') },
     contact: {
       label: '// CONTACT',
       title: "Let's build something.",
@@ -344,9 +395,10 @@ export const CONTENT: Record<Lang, Content> = {
         'محمد عبد العظيم، مهندس برمجيات. أبني تطبيقات الويب ومنتجات SaaS ولوحات البيانات والمتاجر الإلكترونية وأنظمة الأتمتة لعملاء في مصر والخليج وحول العالم.',
     },
     skip: 'انتقل إلى المحتوى',
-    nav: { work: 'أعمالي', services: 'خدماتي', about: 'نبذة عني', contact: 'تواصل', label: 'القائمة الرئيسية', home: 'MA، الصفحة الرئيسية' },
+    nav: { work: 'أعمالي', services: 'خدماتي', about: 'نبذة عني', certificates: 'الشهادات', contact: 'تواصل', label: 'القائمة الرئيسية', home: 'MA، الصفحة الرئيسية' },
     langSwitch: { label: 'ع / EN', href: '/', aria: 'English', hreflang: 'en' },
     talk: 'لنتحدث',
+    cv: 'تنزيل السيرة الذاتية ↓',
     hero: {
       label: 'SOFTWARE ENGINEER //',
       line1: 'عقلٌ هادئ.',
@@ -440,6 +492,7 @@ export const CONTENT: Record<Lang, Content> = {
       trainingLabel: 'TRAINING //',
       training: TRAINING,
     },
+    certificates: { label: 'CERTIFICATES //', title: 'شهادات من جهات موثوقة.', view: 'عرض الشهادة', close: 'إغلاق', items: certificates('ar') },
     contact: {
       label: 'CONTACT //',
       title: 'لنبنِ شيئًا معًا.',

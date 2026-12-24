@@ -1,7 +1,7 @@
-import { Component, DOCUMENT, computed, effect, inject, input, signal } from '@angular/core';
+import { Component, DOCUMENT, ElementRef, computed, effect, inject, input, signal, viewChild } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-import { CONTENT, Filter, GITHUB_REPOS, Lang } from '../content/content';
+import { CONTENT, CV_FILE, Certificate, Filter, GITHUB_REPOS, Lang } from '../content/content';
 import { CountUp, Reveal } from '../motion/motion';
 
 interface Token {
@@ -22,6 +22,15 @@ export class Home {
 
   protected readonly c = computed(() => CONTENT[this.lang()]);
   protected readonly repos = GITHUB_REPOS;
+  protected readonly cvFile = CV_FILE;
+
+  /** The certificate shown full size in the dialog. */
+  protected readonly cert = signal<Certificate | null>(null);
+  private readonly certDialog = viewChild.required<ElementRef<HTMLDialogElement>>('certDialog');
+  protected openCert(c: Certificate): void {
+    this.cert.set(c);
+    this.certDialog().nativeElement.showModal();
+  }
 
   /** "More projects" filter. */
   protected readonly filter = signal<Filter>('all');
